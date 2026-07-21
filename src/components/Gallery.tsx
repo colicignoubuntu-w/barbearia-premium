@@ -20,6 +20,7 @@ import gallery3 from "../assets/images/gallery3.jpg";
 import gallery4 from "../assets/images/gallery4.jpg";
 import gallery5 from "../assets/images/gallery5.jpg";
 
+
 const images = [
   gallery1,
   gallery2,
@@ -28,9 +29,11 @@ const images = [
   gallery5,
 ];
 
+
 function Gallery() {
 
   const [index, setIndex] = useState(-1);
+
 
   return (
 
@@ -45,27 +48,37 @@ function Gallery() {
 
       <Container maxWidth="xl">
 
+
         <Typography
           variant="h3"
-          textAlign="center"
           sx={{
             color: "#C9A227",
             fontWeight: "bold",
             mb: 2,
+            textAlign: "center",
           }}
         >
+
           Nossa Galeria
+
         </Typography>
 
+
+
         <Typography
-          textAlign="center"
           sx={{
             color: "#bbb",
             mb: 7,
+            textAlign: "center",
           }}
         >
+
           Conheça um pouco do nosso espaço e do nosso trabalho.
+
         </Typography>
+
+
+
 
         <Box
           sx={{
@@ -78,38 +91,54 @@ function Gallery() {
           }}
         >
 
+
           {images.map((image, i) => (
 
             <Box
+
               key={i}
+
               component={motion.div}
+
               initial={{
                 opacity: 0,
                 y: 30,
               }}
+
               whileInView={{
                 opacity: 1,
                 y: 0,
               }}
+
               transition={{
-                duration: .5,
-                delay: i * .1,
+                duration: 0.5,
+                delay: i * 0.1,
               }}
+
               viewport={{
                 once: true,
               }}
+
               sx={{
                 position: "relative",
                 overflow: "hidden",
                 borderRadius: 4,
                 cursor: "pointer",
               }}
+
               onClick={() => setIndex(i)}
+
             >
 
+
               <Box
+
                 component="img"
+
                 src={image}
+
+                alt={`Galeria ${i + 1}`}
+
                 sx={{
                   width: "100%",
                   height: {
@@ -123,14 +152,18 @@ function Gallery() {
                     transform: "scale(1.1)",
                   },
                 }}
+
               />
 
+
+
+
               <Box
+
                 sx={{
                   position: "absolute",
                   inset: 0,
-                  background:
-                    "rgba(0,0,0,.45)",
+                  background: "rgba(0,0,0,.45)",
                   opacity: 0,
                   display: "flex",
                   justifyContent: "center",
@@ -141,6 +174,7 @@ function Gallery() {
                     opacity: 1,
                   },
                 }}
+
               >
 
                 <ZoomInIcon
@@ -150,29 +184,46 @@ function Gallery() {
                   }}
                 />
 
+
               </Box>
+
+
 
             </Box>
 
           ))}
 
+
         </Box>
+
 
       </Container>
 
+
+
+
       <Lightbox
+
         open={index >= 0}
+
         close={() => setIndex(-1)}
+
         index={index}
-        slides={images.map((image) => ({
-          src: image,
-        }))}
+
+        slides={
+          images.map((image) => ({
+            src: image,
+          }))
+        }
+
       />
+
 
     </Box>
 
   );
 
 }
+
 
 export default Gallery;

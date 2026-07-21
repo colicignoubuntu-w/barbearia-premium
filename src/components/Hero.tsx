@@ -1,24 +1,3 @@
-function AnimatedNumber({
-  value,
-  suffix = "",
-}: {
-  value: number;
-  suffix?: string;
-}) {
-
-  return (
-    <motion.span
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once:true }}
-      transition={{ duration:1 }}
-    >
-      {value.toLocaleString("pt-BR")}
-      {suffix}
-    </motion.span>
-  );
-
-}
 import {
   Box,
   Button,
@@ -31,8 +10,37 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 import { motion } from "framer-motion";
 
-
 import hero from "../assets/images/hero.jpg";
+
+
+function AnimatedNumber({
+  value,
+  suffix = "",
+}: {
+  value: number;
+  suffix?: string;
+}) {
+  return (
+    <motion.span
+      initial={{
+        opacity: 0,
+      }}
+      whileInView={{
+        opacity: 1,
+      }}
+      viewport={{
+        once: true,
+      }}
+      transition={{
+        duration: 1,
+      }}
+    >
+      {value.toLocaleString("pt-BR")}
+      {suffix}
+    </motion.span>
+  );
+}
+
 
 
 function Hero() {
@@ -46,11 +54,14 @@ function Hero() {
     <Box
       component="section"
       id="inicio"
+
       sx={{
         position: "relative",
         minHeight: "100vh",
+
         display: "flex",
         alignItems: "center",
+
         overflow: "hidden",
 
         backgroundImage: `
@@ -72,7 +83,9 @@ function Hero() {
 
 
         <Box
+
           component={motion.div}
+
           initial={{
             opacity:0,
             y:40,
@@ -91,6 +104,7 @@ function Hero() {
             position:"relative",
             zIndex:2,
           }}
+
         >
 
 
@@ -114,41 +128,31 @@ function Hero() {
 
 
 
-
           <Typography
 
             variant="h1"
 
             sx={{
-
               color:"#fff",
 
               fontWeight:900,
 
               lineHeight:1.1,
 
-
               fontSize:{
-
                 xs:"3rem",
-
                 sm:"4rem",
-
                 md:"5.5rem",
-
               },
 
-
               maxWidth:700,
-
             }}
 
           >
 
             Seu visual
 
-            <br/>
-
+            <br />
 
             merece o melhor cuidado.
 
@@ -159,11 +163,9 @@ function Hero() {
 
 
 
-
           <Typography
 
             sx={{
-
               color:"#ddd",
 
               mt:3,
@@ -172,18 +174,12 @@ function Hero() {
 
               maxWidth:650,
 
-
               fontSize:{
-
                 xs:"1rem",
-
                 md:"1.25rem",
-
               },
 
-
               lineHeight:1.8,
-
             }}
 
           >
@@ -193,10 +189,7 @@ function Hero() {
             de primeira em um ambiente elegante
             e confortável.
 
-
           </Typography>
-
-
 
 
 
@@ -206,11 +199,8 @@ function Hero() {
           <Stack
 
             direction={{
-
               xs:"column",
-
               sm:"row",
-
             }}
 
             spacing={2}
@@ -218,27 +208,18 @@ function Hero() {
           >
 
 
-
-
             <motion.div
 
               animate={{
-
                 scale:[1,1.05,1],
-
               }}
 
               transition={{
-
                 duration:2,
-
                 repeat:Infinity,
-
               }}
 
             >
-
-
 
               <Button
 
@@ -254,7 +235,6 @@ function Hero() {
 
 
                 sx={{
-
                   background:"#25D366",
 
                   color:"#fff",
@@ -263,16 +243,13 @@ function Hero() {
 
                   py:1.7,
 
-
                   fontWeight:"bold",
 
                   fontSize:17,
 
 
                   "&:hover":{
-
                     background:"#1EBE5D",
-
                   },
 
                 }}
@@ -281,13 +258,10 @@ function Hero() {
 
                 Agendar pelo WhatsApp
 
-
               </Button>
 
 
-
             </motion.div>
-
 
 
 
@@ -306,7 +280,6 @@ function Hero() {
 
 
               sx={{
-
                 borderColor:"#C9A227",
 
                 color:"#C9A227",
@@ -317,11 +290,9 @@ function Hero() {
 
 
                 "&:hover":{
-
                   borderColor:"#fff",
 
                   color:"#fff",
-
                 },
 
               }}
@@ -329,7 +300,6 @@ function Hero() {
             >
 
               Ver Serviços
-
 
             </Button>
 
@@ -344,28 +314,20 @@ function Hero() {
 
 
 
-
-
           <Stack
 
             direction={{
-
               xs:"column",
-
               md:"row",
-
             }}
 
             spacing={6}
 
             sx={{
-
               mt:8,
-
             }}
 
           >
-
 
 
 
@@ -376,20 +338,28 @@ function Hero() {
 
                 variant="h3"
 
-                color="#C9A227"
-
-                fontWeight="bold"
+                sx={{
+                  color:"#C9A227",
+                  fontWeight:"bold",
+                }}
 
               >
-<AnimatedNumber
-  value={10}
-  suffix="+"
-/>
+
+                <AnimatedNumber
+                  value={10}
+                  suffix="+"
+                />
+
 
               </Typography>
 
 
-              <Typography color="#ddd">
+
+              <Typography
+                sx={{
+                  color:"#ddd",
+                }}
+              >
 
                 Anos de experiência
 
@@ -404,6 +374,7 @@ function Hero() {
 
 
 
+
             <Box>
 
 
@@ -411,29 +382,38 @@ function Hero() {
 
                 variant="h3"
 
-                color="#C9A227"
-
-                fontWeight="bold"
+                sx={{
+                  color:"#C9A227",
+                  fontWeight:"bold",
+                }}
 
               >
 
                 <AnimatedNumber
-  value={2000}
-  suffix="+"
-/>
 
-                +
+                  value={2000}
+
+                  suffix="+"
+
+                />
+
 
               </Typography>
 
 
 
-              <Typography color="#ddd">
+
+              <Typography
+
+                sx={{
+                  color:"#ddd",
+                }}
+
+              >
 
                 Clientes atendidos
 
               </Typography>
-
 
 
             </Box>
@@ -444,8 +424,6 @@ function Hero() {
 
 
 
-
-
             <Box>
 
 
@@ -453,9 +431,10 @@ function Hero() {
 
                 variant="h3"
 
-                color="#C9A227"
-
-                fontWeight="bold"
+                sx={{
+                  color:"#C9A227",
+                  fontWeight:"bold",
+                }}
 
               >
 
@@ -466,7 +445,14 @@ function Hero() {
 
 
 
-              <Typography color="#ddd">
+
+              <Typography
+
+                sx={{
+                  color:"#ddd",
+                }}
+
+              >
 
                 Avaliação dos clientes
 
@@ -475,7 +461,6 @@ function Hero() {
 
 
             </Box>
-
 
 
 
@@ -488,9 +473,7 @@ function Hero() {
         </Box>
 
 
-
       </Container>
-
 
 
 
@@ -507,23 +490,17 @@ function Hero() {
 
 
         animate={{
-
           y:[0,12,0],
-
         }}
 
 
         transition={{
-
           repeat:Infinity,
-
           duration:1.8,
-
         }}
 
 
         sx={{
-
           position:"absolute",
 
           bottom:25,
@@ -535,7 +512,6 @@ function Hero() {
           color:"#fff",
 
           zIndex:2,
-
         }}
 
       >
@@ -544,9 +520,7 @@ function Hero() {
         <KeyboardArrowDownIcon
 
           sx={{
-
             fontSize:45,
-
           }}
 
         />

@@ -131,7 +131,6 @@ Mensagem: ${form.message}
 
     return (
 
-
         <Box
 
             component="section"
@@ -156,8 +155,6 @@ Mensagem: ${form.message}
 
                     variant="h3"
 
-                    textAlign="center"
-
                     sx={{
 
                         color:"#C9A227",
@@ -165,6 +162,8 @@ Mensagem: ${form.message}
                         mb:5,
 
                         fontWeight:"bold",
+
+                        textAlign:"center",
 
                     }}
 
@@ -202,6 +201,13 @@ Mensagem: ${form.message}
                     viewport={{
 
                         once:true,
+
+                    }}
+
+
+                    transition={{
+
+                        duration:0.8,
 
                     }}
 
@@ -313,6 +319,8 @@ Mensagem: ${form.message}
 
                             fontSize:18,
 
+                            fontWeight:"bold",
+
 
                             "&:hover":{
 
@@ -337,7 +345,6 @@ Mensagem: ${form.message}
 
 
         </Box>
-
 
     );
 
